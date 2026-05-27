@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tzánker Tech — Gadgets & Accesorios</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --surface2: #1c1c26;
+    --accent: #4f8ef7;
+    --accent2: #7b5ef8;
+    --text: #f0f0f5;
+    --muted: #7a7a92;
+    --border: rgba(255,255,255,0.07);
+    --wa: #25D366;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 22px;
+    letter-spacing: -0.5px;
+    color: var(--text);
+  }
+  .logo span { color: var(--accent); }
+  .nav-wa {
+    background: var(--wa);
+    color: white;
+    border: none; border-radius: 50px;
+    padding: 9px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 7px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .nav-wa:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero {
+    padding: 80px 2rem 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(79,142,247,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(79,142,247,0.12);
+    border: 1px solid rgba(79,142,247,0.25);
+    color: var(--accent);
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 50px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 7vw, 64px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    margin-bottom: 16px;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 440px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white; border: none; border-radius: 50px;
+    padding: 14px 28px; font-size: 15px; font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer; text-decoration: none;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .hero-cta:hover { transform: translateY(-2px); opacity: 0.9; }
+
+  /* PRODUCTS */
+  .section { padding: 60px 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px; font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  .section-sub { color: var(--muted); font-size: 15px; margin-bottom: 36px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: rgba(79,142,247,0.3); }
+  .card-icon {
+    height: 120px;
+    background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 44px;
+  }
+  .card-body { padding: 14px 16px; }
+  .card-name {
+    font-size: 14px; font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .card-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .card-btn {
+    width: 100%;
+    background: var(--wa);
+    color: white; border: none;
+    border-radius: 8px;
+    padding: 9px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: opacity 0.2s;
+    text-decoration: none;
+  }
+  .card-btn:hover { opacity: 0.85; }
+
+  /* EDIT PANEL */
+  .edit-toggle {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 8px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .edit-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+  .edit-panel {
+    display: none;
+    background: var(--surface2);
+    border: 1px solid rgba(79,142,247,0.2);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  .edit-panel.open { display: block; }
+  .edit-panel h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px; font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--accent);
+  }
+  .field { margin-bottom: 14px; }
+  .field label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 6px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .field input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .field input:focus { border-color: var(--accent); }
+  .edit-actions { display: flex; gap: 10px; }
+  .btn-save {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white; border: none; border-radius: 8px;
+    padding: 10px 20px; font-size: 14px; font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer; transition: opacity 0.2s;
+  }
+  .btn-save:hover { opacity: 0.85; }
+  .btn-cancel {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted); border-radius: 8px;
+    padding: 10px 20px; font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer; transition: border-color 0.2s;
+  }
+  .btn-cancel:hover { border-color: var(--muted); }
+
+  /* INFO */
+  .info-strip {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 2rem;
+  }
+  .info-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 24px; text-align: center;
+  }
+  .info-item i { font-size: 28px; color: var(--accent); margin-bottom: 10px; display: block; }
+  .info-item p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .info-item strong { color: var(--text); font-weight: 500; display: block; margin-bottom: 4px; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 2rem;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+  footer .logo { font-size: 18px; margin-bottom: 8px; display: block; }
+
+  /* WA FLOAT */
+  .wa-float {
+    position: fixed; bottom: 24px; right: 24px; z-index: 200;
+    background: var(--wa);
+    color: white; border: none; border-radius: 50px;
+    padding: 14px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 8px 32px rgba(37,211,102,0.35);
+    text-decoration: none;
+    transition: transform 0.2s;
+  }
+  .wa-float:hover { transform: scale(1.05); }
+
+  /* ICONS via unicode fallback */
+  .ico { font-style: normal; }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .hero { padding: 60px 1rem 40px; }
+    .section { padding: 40px 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Tzánker <span>Tech</span></div>
+  <a class="nav-wa" href="https://wa.me/51913730137?text=Hola!%20Quiero%20ver%20sus%20productos" target="_blank">
+    💬 WhatsApp
+  </a>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Gadgets & Accesorios</div>
+  <h1>Tecnología al alcance<br/><span>de todos</span></h1>
+  <p>Los mejores gadgets y accesorios tecnológicos. Entregas en Huacho y envíos a todo el Perú.</p>
+  <a class="hero-cta" href="#productos">Ver productos ↓</a>
+</div>
+
+<div class="info-strip">
+  <div class="info-inner">
+    <div class="info-item">
+      <i>📍</i>
+      <strong>Entrega en Huacho</strong>
+      <p>Punto de encuentro en la UNJFSC</p>
+    </div>
+    <div class="info-item">
+      <i>🚚</i>
+      <strong>Envíos a todo el Perú</strong>
+      <p>Coordinamos el envío a tu ciudad</p>
+    </div>
+    <div class="info-item">
+      <i>💳</i>
+      <strong>Todos los pagos</strong>
+      <p>Yape, Plin, transferencia y efectivo</p>
+    </div>
+    <div class="info-item">
+      <i>✅</i>
+      <strong>Productos de calidad</strong>
+      <p>Garantía y atención personalizada</p>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="productos">
+  <div class="section-title">Nuestros productos</div>
+  <div class="section-sub">Haz clic en "Pedir" para contactarnos directo por WhatsApp</div>
+
+  <div id="edit-panel" class="edit-panel">
+    <h3>✏️ Editar producto</h3>
+    <div class="field"><label>Nombre</label><input id="edit-name" type="text" /></div>
+    <div class="field"><label>Precio (S/.)</label><input id="edit-price" type="number" step="0.01" /></div>
+    <div class="edit-actions">
+      <button class="btn-save" onclick="saveEdit()">Guardar cambios</button>
+      <button class="btn-cancel" onclick="cancelEdit()">Cancelar</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<footer>
+  <span class="logo">Tzánker <span style="color:var(--accent)">Tech</span></span>
+  Huacho, Perú &nbsp;·&nbsp; +51 913 730 137 &nbsp;·&nbsp; Todos los derechos reservados © 2025
+</footer>
+
+<a class="wa-float" href="https://wa.me/51913730137?text=Hola!%20Quiero%20ver%20sus%20productos%20de%20Tz%C3%A1nker%20Tech" target="_blank">
+  💬 Escríbenos
+</a>
+
+<script>
+const WA = "51913730137";
+const products = [
+  { name: "Auriculares inalámbricos", price: 45, icon: "🎧" },
+  { name: "Cargador USB-C 20W", price: 25, icon: "🔌" },
+  { name: "Smartwatch fitness", price: 89, icon: "⌚" },
+  { name: "Luces LED RGB", price: 18, icon: "💡" },
+  { name: "Case para celular", price: 12, icon: "📱" },
+  { name: "Soporte de escritorio", price: 30, icon: "🖥️" },
+];
+
+let editIndex = null;
+
+function render() {
+  document.getElementById('grid').innerHTML = products.map((p, i) => `
+    <div class="card">
+      <div class="card-icon">${p.icon}</div>
+      <div class="card-body">
+        <div class="card-name">${p.name}</div>
+        <div class="card-price">S/. ${p.price.toFixed(2)}</div>
+        <a class="card-btn" href="https://wa.me/${WA}?text=${encodeURIComponent('Hola Tzánker Tech! Me interesa: ' + p.name + ' (S/. ' + p.price.toFixed(2) + ')')}" target="_blank">
+          💬 Pedir ahora
+        </a>
+        <button class="edit-toggle" onclick="openEdit(${i})">✏️ Editar producto</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openEdit(i) {
+  editIndex = i;
+  document.getElementById('edit-name').value = products[i].name;
+  document.getElementById('edit-price').value = products[i].price;
+  const panel = document.getElementById('edit-panel');
+  panel.classList.add('open');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function saveEdit() {
+  const name = document.getElementById('edit-name').value.trim();
+  const price = parseFloat(document.getElementById('edit-price').value);
+  if (name && !isNaN(price)) {
+    products[editIndex].name = name;
+    products[editIndex].price = price;
+    render();
+  }
+  cancelEdit();
+}
+
+function cancelEdit() {
+  document.getElementById('edit-panel').classList.remove('open');
+  editIndex = null;
+}
+
+render();
+</script>
+</body>
+</html>
